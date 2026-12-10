@@ -17,6 +17,13 @@
 5. 문의 · SNS 샘플 버튼 (카카오톡 채널 / 인스타그램 / 스레드)
 6. 푸터 — 샘플 미리보기 고지
 
+## 배포
+
+- 저장소: https://github.com/ssnow78-coder/Shiny-stay-sample (public)
+- 라이브: https://ssnow78-coder.github.io/Shiny-stay-sample/ (`gh-pages` 브랜치, push하면 자동 반영)
+- 저장소 이름이 `Shiny-stay-sample`(대문자 S)이라 소문자 주소는 404입니다. 소문자로 쓰려면 GitHub 저장소 Settings에서 이름을 `shiny-stay-sample`로 바꾸면 됩니다.
+- 검색 노출 방지를 위해 `noindex`를 넣어 두었습니다.
+
 ## 고지
 
 샘플 페이지입니다. 실명·자택 주소·지번·전화번호·사업자 정보는 넣지 않았습니다.
