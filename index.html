@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dream Stay · 서울 도심 | 예약 안내</title>
+<meta name="description" content="서울 도심 독립 객실 3실, 드림스테이(Dream Stay) 예약 안내와 자주 묻는 질문. 오픈 전 디자인 미리보기 페이지입니다.">
+<meta name="theme-color" content="#f8f4ee">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dream Stay · 서울 도심 | 예약 안내">
+<meta property="og:description" content="서울 도심 여행, 위치부터 완벽하게. 독립 객실 3실 예약 안내와 자주 묻는 질문.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%234a3b32'/%3E%3Cpath d='M22 46V30a10 10 0 0 1 20 0v16z' fill='%23f8f4ee'/%3E%3Cpath d='M28 46V32a4 4 0 0 1 8 0v14z' fill='%234a3b32'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --ivory:#f8f4ee;
+    --surface:#fffdf9;
+    --ink:#4a3b32;
+    --ink-2:#7d6b5c;
+    --ink-3:#a2937f;
+    --line:#e9dfd0;
+    --green:#2f6f4e;
+    --green-soft:#eaf1ec;
+    --kakao:#fee500;
+    --amber:#d9a441;
+  }
+  *,*::before,*::after{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(820px 420px at 50% -6%, #fdfbf6 0%, #f1e8db 58%, #e8ddcd 100%);
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",sans-serif;
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+    letter-spacing:-0.01em;
+  }
+  img,svg{display:block;max-width:100%;}
+
+  /* ── shell ───────────────────────────── */
+  .shell{
+    max-width:460px;
+    margin:0 auto;
+    background:var(--ivory);
+    min-height:100vh;
+    min-height:100dvh;
+    position:relative;
+    padding-bottom:8px;
+  }
+  @media (min-width:560px){
+    .shell{
+      margin:30px auto 60px;
+      min-height:0;
+      border-radius:30px;
+      box-shadow:0 26px 64px rgba(74,59,50,.16), 0 2px 6px rgba(74,59,50,.06);
+    }
+    .shell::after{
+      content:"";
+      position:absolute;inset:0;
+      border-radius:30px;
+      box-shadow:inset 0 0 0 1px rgba(74,59,50,.07);
+      pointer-events:none;
+    }
+  }
+
+  /* ── top notice ──────────────────────── */
+  .notice{
+    position:sticky; top:0; z-index:30;
+    background:#4a3b32;
+    color:#f7f0e4;
+    text-align:center;
+    font-size:14.5px;
+    font-weight:500;
+    padding:11px 16px 12px;
+    letter-spacing:-0.005em;
+  }
+  @media (min-width:560px){ .notice{border-radius:30px 30px 0 0;} }
+  .notice strong{font-weight:600;}
+
+  /* ── hero ────────────────────────────── */
+  .hero{ padding:26px 22px 4px; text-align:center; position:relative; }
+  .hero__tools{
+    position:absolute; right:14px; top:14px;
+    display:flex; gap:2px;
+  }
+  .icon-btn{
+    appearance:none; border:0; background:transparent;
+    width:40px; height:40px; border-radius:50%;
+    display:grid; place-items:center;
+    color:var(--ink); cursor:pointer;
+    transition:background .2s ease, transform .2s ease;
+  }
+  .icon-btn:hover{background:rgba(74,59,50,.06);}
+  .icon-btn:active{transform:scale(.94);}
+  .icon-btn svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+
+  .emblem{
+    width:108px;height:108px;margin:6px auto 16px;
+    border-radius:50%;
+    background:#4a3b32;
+    display:grid;place-items:center;
+    box-shadow:0 8px 20px rgba(74,59,50,.22), 0 0 0 6px rgba(255,253,249,.55), 0 0 0 7px rgba(74,59,50,.08);
+  }
+  .emblem svg{width:100%;height:100%;}
+
+  .brand{ margin:0; font-size:31px; line-height:1.2; font-weight:700; letter-spacing:-0.035em; }
+  .brand small{
+    display:block; margin-top:6px;
+    font-size:12px; font-weight:600; letter-spacing:.16em;
+    color:var(--ink-3); text-transform:uppercase;
+  }
+  .tagline{
+    margin:12px 0 0; font-size:15.5px; color:var(--ink-2); font-weight:450;
+    letter-spacing:-0.015em;
+  }
+  .chips{
+    display:flex; gap:7px; justify-content:center; flex-wrap:wrap;
+    margin:16px 0 0; padding:0; list-style:none;
+  }
+  .chips li{
+    font-size:12px; font-weight:500; color:#6b5a4a;
+    background:rgba(255,253,249,.75);
+    border:1px solid var(--line);
+    padding:5px 11px; border-radius:999px;
+    white-space:nowrap;
+  }
+
+  /* ── section heading ─────────────────── */
+  .sec{ padding:0 18px; margin-top:30px; }
+  .sec__head{
+    display:flex; align-items:baseline; justify-content:space-between;
+    gap:10px; padding:0 4px 10px;
+  }
+  .sec__title{
+    margin:0; font-size:16px; font-weight:650; letter-spacing:-0.02em;
+  }
+  .sec__hint{ font-size:12px; color:var(--ink-3); }
+
+  /* ── room cards ──────────────────────── */
+  .rooms{ display:grid; gap:12px; }
+  .room{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:24px;
+    padding:14px;
+    box-shadow:0 1px 2px rgba(74,59,50,.03);
+    transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .room:hover{ border-color:#ddd0bc; box-shadow:0 10px 24px rgba(74,59,50,.07); }
+  .room__main{ display:flex; gap:13px; align-items:center; }
+  .room__thumb{
+    flex:0 0 84px; width:84px; height:84px;
+    border-radius:18px; overflow:hidden;
+    background:#efe4d3;
+    box-shadow:inset 0 0 0 1px rgba(74,59,50,.07);
+  }
+  .room__thumb svg{width:100%;height:100%;}
+  .room__info{ min-width:0; flex:1; }
+  .room__name{
+    margin:0; font-size:16.5px; font-weight:650; letter-spacing:-0.025em;
+    display:flex; align-items:center; gap:6px;
+  }
+  .room__name .flag{
+    font-size:10px; font-weight:700; letter-spacing:.04em;
+    color:var(--green); background:var(--green-soft);
+    border-radius:6px; padding:2px 6px;
+    transform:translateY(-1px);
+  }
+  .room__meta{
+    margin:3px 0 0; font-size:13.5px; color:var(--ink-2);
+    display:flex; align-items:center; gap:6px; flex-wrap:wrap;
+  }
+  .room__meta .dot{width:3px;height:3px;border-radius:50%;background:#cbbca8;display:inline-block;}
+  .room__note{
+    margin:5px 0 0; font-size:12.5px; color:var(--ink-3);
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .room__actions{
+    display:grid; grid-template-columns:1fr 1fr; gap:8px;
+    margin-top:13px;
+  }
+  .btn{
+    appearance:none; cursor:pointer;
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    font-family:inherit; font-size:13px; font-weight:600; letter-spacing:-0.02em;
+    padding:11px 8px; border-radius:14px; border:1.5px solid transparent;
+    transition:transform .15s ease, filter .2s ease, background .2s ease, box-shadow .2s ease;
+    line-height:1.2;
+  }
+  .btn:active{transform:scale(.975);}
+  .btn svg{width:15px;height:15px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+  .btn--air{ background:#4a3b32; color:#fbf5ea; box-shadow:0 2px 6px rgba(74,59,50,.18); }
+  .btn--air:hover{ background:#3c2f28; }
+  .btn--naver{ background:var(--green-soft); color:#276245; border-color:#cfe0d4; }
+  .btn--naver:hover{ background:#e0ece3; }
+  @media (max-width:355px){
+    .room__actions{grid-template-columns:1fr;}
+  }
+
+  /* ── FAQ ─────────────────────────────── */
+  .faq{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:0 1px 2px rgba(74,59,50,.03);
+  }
+  .faq__item{ border-bottom:1px solid #f0e9dd; }
+  .faq__item:last-child{ border-bottom:0; }
+  .faq__q{
+    width:100%; appearance:none; background:none; border:0;
+    font-family:inherit; color:var(--ink); text-align:left;
+    display:flex; align-items:center; gap:12px;
+    padding:17px 16px; cursor:pointer;
+    font-size:14.5px; font-weight:550; letter-spacing:-0.02em; line-height:1.45;
+    transition:color .2s ease;
+  }
+  .faq__q:hover{ color:#2c211a; }
+  .faq__q span{flex:1;}
+  .faq__chev{
+    flex:0 0 auto; width:20px; height:20px; color:#b9a894;
+    transition:transform .32s cubic-bezier(.4,0,.2,1), color .2s ease;
+  }
+  .faq__q[aria-expanded="true"]{ color:var(--green); }
+  .faq__q[aria-expanded="true"] .faq__chev{ transform:rotate(180deg); color:var(--green); }
+  .faq__panel{
+    display:grid; grid-template-rows:0fr;
+    transition:grid-template-rows .34s cubic-bezier(.4,0,.2,1);
+  }
+  .faq__panel > div{ overflow:hidden; }
+  .faq__panel p{
+    margin:0; padding:0 18px 18px 16px;
+    font-size:13.5px; line-height:1.72; color:var(--ink-2);
+    opacity:0; transform:translateY(-4px);
+    transition:opacity .26s ease, transform .26s ease;
+  }
+  .faq__item.open .faq__panel{ grid-template-rows:1fr; }
+  .faq__item.open .faq__panel p{ opacity:1; transform:none; transition-delay:.06s; }
+  .faq__panel em{
+    font-style:normal; color:#5a4a3e; background:#f7f0e4;
+    border-radius:6px; padding:1px 6px;
+  }
+
+  /* ── contact ─────────────────────────── */
+  .contact{
+    margin-top:26px;
+    padding:24px 18px 26px;
+    background:linear-gradient(180deg, rgba(255,253,249,0) 0%, rgba(255,253,249,.9) 22%, #fffdf9 100%);
+    border-top:1px solid #f0e9dd;
+    text-align:center;
+  }
+  .contact__title{ margin:0 0 6px; font-size:16px; font-weight:650; letter-spacing:-0.02em; }
+  .contact__sub{ margin:0 0 16px; font-size:13px; color:var(--ink-2); }
+  .contact__btns{ display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+  .pill-btn{
+    appearance:none; cursor:pointer; font-family:inherit;
+    display:inline-flex; align-items:center; gap:7px;
+    font-size:13px; font-weight:600; letter-spacing:-0.02em;
+    padding:10px 15px; border-radius:999px;
+    border:1.5px solid var(--line); background:#fffdf9; color:#584738;
+    transition:transform .15s ease, background .2s ease, border-color .2s ease;
+  }
+  .pill-btn:hover{ background:#faf5ec; border-color:#ddd0bc; }
+  .pill-btn:active{ transform:scale(.97); }
+  .pill-btn svg{width:16px;height:16px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+  .pill-btn--kakao{ background:var(--kakao); border-color:#f2da00; color:#3b3212; }
+  .pill-btn--kakao:hover{ background:#fbe300; }
+
+  /* ── footer ──────────────────────────── */
+  .foot{
+    padding:4px 26px 30px;
+    text-align:center;
+  }
+  .foot__preview{
+    display:inline-flex; align-items:center; gap:6px;
+    font-size:10.5px; font-weight:700; letter-spacing:.12em;
+    color:#a2937f; text-transform:uppercase;
+    border:1px dashed #ddd0bc; border-radius:999px;
+    padding:4px 10px; margin-bottom:12px;
+  }
+  .foot__preview i{
+    width:5px;height:5px;border-radius:50%;background:#c9b79c;display:block;
+  }
+  .foot p{ margin:0; font-size:11.5px; line-height:1.75; color:#a2937f; }
+  .foot p + p{ margin-top:9px; }
+  .foot .copy{ margin-top:14px; font-size:11px; letter-spacing:.04em; color:#b6a691; }
+
+  /* ── toast ───────────────────────────── */
+  .toast{
+    position:fixed; left:50%; bottom:26px; transform:translate(-50%, 16px);
+    background:rgba(58,46,38,.96); color:#fbf5ea;
+    font-size:13px; font-weight:500; line-height:1.45;
+    padding:12px 18px; border-radius:14px;
+    max-width:min(400px, calc(100vw - 40px));
+    text-align:center;
+    box-shadow:0 12px 30px rgba(40,30,24,.28);
+    opacity:0; pointer-events:none;
+    transition:opacity .26s ease, transform .26s cubic-bezier(.4,0,.2,1);
+    z-index:60;
+    backdrop-filter:blur(4px);
+  }
+  .toast.show{ opacity:1; transform:translate(-50%,0); }
+  .toast b{ font-weight:650; }
+
+  /* ── reveal ──────────────────────────── */
+  .reveal{ opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s cubic-bezier(.2,.7,.3,1); }
+  .reveal.in{ opacity:1; transform:none; }
+
+  :focus-visible{ outline:2px solid #2f6f4e; outline-offset:3px; border-radius:10px; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition-duration:.01ms !important; }
+    .reveal{ opacity:1; transform:none; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <div class="notice">예약은 <strong>아래 링크</strong>를 통해 해주세요 :)</div>
+
+  <header class="hero">
+    <div class="hero__tools">
+      <button class="icon-btn" id="shareBtn" type="button" aria-label="페이지 링크 복사">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4"/><path d="m7.5 8.5 4.5-4.5 4.5 4.5"/><path d="M5 14v4.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V14"/></svg>
+      </button>
+      <button class="icon-btn" id="bellBtn" type="button" aria-label="오픈 알림 안내">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/></svg>
+      </button>
+    </div>
+
+    <div class="emblem" aria-hidden="true">
+      <svg viewBox="0 0 108 108">
+        <circle cx="54" cy="54" r="54" fill="#4a3b32"/>
+        <circle cx="54" cy="54" r="46" fill="none" stroke="#f8f4ee" stroke-opacity=".26" stroke-width="1"/>
+        <path d="M37 74V51a17 17 0 0 1 34 0v23z" fill="#f8f4ee"/>
+        <path d="M45 74V53a9 9 0 0 1 18 0v21z" fill="#4a3b32"/>
+        <circle cx="54" cy="27" r="2.6" fill="#9ec9a8"/>
+        <path d="M54 33.5v2.4" stroke="#f8f4ee" stroke-opacity=".5" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <h1 class="brand">Dream Stay<small>Seoul · 도심 독립 객실</small></h1>
+    <p class="tagline">서울 도심 여행, 위치부터 완벽하게 🍀</p>
+
+    <ul class="chips">
+      <li>지하철역 도보 5분</li>
+      <li>독립 객실 3실</li>
+      <li>셀프 체크인</li>
+    </ul>
+  </header>
+
+  <section class="sec" id="rooms">
+    <div class="sec__head">
+      <h2 class="sec__title">객실 · 예약</h2>
+      <span class="sec__hint">원하는 플랫폼으로</span>
+    </div>
+
+    <div class="rooms">
+
+      <!-- 1호실 -->
+      <article class="room reveal">
+        <div class="room__main">
+          <div class="room__thumb">
+            <svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="r1" x1="0" y1="0" x2=".5" y2="1">
+                  <stop offset="0" stop-color="#f7ecd9"/><stop offset="1" stop-color="#e9d2ab"/>
+                </linearGradient>
+              </defs>
+              <rect width="120" height="120" fill="url(#r1)"/>
+              <rect y="84" width="120" height="36" fill="#dcc09a"/>
+              <rect y="84" width="120" height="2.5" fill="#c9a878" opacity=".55"/>
+              <rect x="70" y="11" width="38" height="45" rx="3" fill="#fffaf0"/>
+              <rect x="70" y="11" width="38" height="45" rx="3" fill="none" stroke="#c9a878" stroke-width="2"/>
+              <path d="M89 11v45M70 33.5h38" stroke="#c9a878" stroke-width="1.6"/>
+              <path d="M70 56h38l-13 26H70z" fill="#fff3d8" opacity=".55"/>
+              <ellipse cx="52" cy="101" rx="42" ry="10.5" fill="#f8eedd"/>
+              <rect x="14" y="57" width="55" height="16" rx="8" fill="#e5b356"/>
+              <rect x="12" y="69" width="59" height="23" rx="8" fill="#d9a441"/>
+              <rect x="22" y="59" width="17" height="13" rx="5" fill="#f4dfb1"/>
+              <rect x="45" y="59" width="18" height="13" rx="5" fill="#fbf3e2"/>
+              <rect x="18" y="90" width="4" height="9" rx="2" fill="#a98455"/>
+              <rect x="61" y="90" width="4" height="9" rx="2" fill="#a98455"/>
+              <rect x="83" y="59" width="2.4" height="31" fill="#9a815f"/>
+              <path d="M76 59h16l-4.5-11h-7z" fill="#fff6e3"/>
+              <ellipse cx="84" cy="91" rx="7.5" ry="2.4" fill="#9a815f" opacity=".45"/>
+              <path d="M103 92v-13" stroke="#4f7a55" stroke-width="2" stroke-linecap="round"/>
+              <path d="M103 81c-9-1-11-6-11-14 9 1 11 6 11 14z" fill="#5f8a63"/>
+              <path d="M103 85c9-2 11-7 11-15-9 2-11 7-11 15z" fill="#4c7752"/>
+              <path d="M97 92h12l-2 12h-8z" fill="#c98b62"/>
+            </svg>
+          </div>
+          <div class="room__info">
+            <h3 class="room__name">Dream Stay 1호</h3>
+            <p class="room__meta">2층 <i class="dot"></i> 최대 4인 <i class="dot"></i> 독립 욕실</p>
+            <p class="room__note">햇살 드는 거실과 머스터드 소파</p>
+          </div>
+        </div>
+        <div class="room__actions">
+          <button class="btn btn--air" type="button" data-book="에어비앤비 · Dream Stay 1호">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg>
+            에어비앤비 예약
+          </button>
+          <button class="btn btn--naver" type="button" data-book="네이버 · Dream Stay 1호">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4h4l8 11V4h4v16h-4L8 9v11z"/></svg>
+            네이버 예약
+          </button>
+        </div>
+      </article>
+
+      <!-- 2호실 -->
+      <article class="room reveal">
+        <div class="room__main">
+          <div class="room__thumb">
+            <svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="r2" x1="0" y1="0" x2=".6" y2="1">
+                  <stop offset="0" stop-color="#f8ece1"/><stop offset="1" stop-color="#eccfbb"/>
+                </linearGradient>
+              </defs>
+              <rect width="120" height="120" fill="url(#r2)"/>
+              <rect y="86" width="120" height="34" fill="#d8b49c"/>
+              <rect y="86" width="120" height="2.5" fill="#c39b81" opacity=".6"/>
+              <rect x="12" y="14" width="34" height="26" rx="2" fill="#fff8ef" stroke="#bd9377" stroke-width="2"/>
+              <path d="M20 32l7-9 5 6 4-4 6 7z" fill="#b98f6e" opacity=".7"/>
+              <rect x="58" y="16" width="20" height="24" rx="2" fill="#f6e3d4" stroke="#bd9377" stroke-width="1.6"/>
+              <path d="M63 31c4-6 9-6 12 0" stroke="#b98f6e" stroke-width="1.6" fill="none"/>
+              <rect x="14" y="62" width="46" height="9" rx="3" fill="#a9714f"/>
+              <rect x="18" y="71" width="4" height="15" rx="2" fill="#8e5c3e"/>
+              <rect x="52" y="71" width="4" height="15" rx="2" fill="#8e5c3e"/>
+              <rect x="22" y="40" width="30" height="20" rx="2.5" fill="#3f3129"/>
+              <rect x="25" y="43" width="24" height="14" rx="1.5" fill="#6d5a4d"/>
+              <rect x="34" y="60" width="6" height="3" fill="#3f3129"/>
+              <path d="M8 86h56v-8a6 6 0 0 0-6-6H14a6 6 0 0 0-6 6z" fill="#8b9a6b"/>
+              <path d="M8 74h56v-6a6 6 0 0 0-6-6H14a6 6 0 0 0-6 6z" fill="#9dab7c"/>
+              <rect x="16" y="69" width="14" height="11" rx="4" fill="#f2ead8"/>
+              <rect x="34" y="69" width="14" height="11" rx="4" fill="#e6dcc4"/>
+              <rect x="11" y="86" width="4" height="9" rx="2" fill="#6f5c3c"/>
+              <rect x="57" y="86" width="4" height="9" rx="2" fill="#6f5c3c"/>
+              <rect x="88" y="66" width="2.4" height="28" fill="#9a7a58"/>
+              <path d="M81 66h16l-4.5-11h-7z" fill="#fff6e3"/>
+              <ellipse cx="89" cy="94" rx="8" ry="2.5" fill="#9a7a58" opacity=".45"/>
+              <rect x="98" y="76" width="14" height="18" rx="2" fill="#c9906a"/>
+              <path d="M105 76c-5-4-7-9-5-14 5 3 6 9 5 14z" fill="#5f8a63"/>
+            </svg>
+          </div>
+          <div class="room__info">
+            <h3 class="room__name">Dream Stay 2호</h3>
+            <p class="room__meta">2층 <i class="dot"></i> 최대 6인 <i class="dot"></i> 주방 포함</p>
+            <p class="room__note">아트월과 올리브 소파, 넓은 다이닝</p>
+          </div>
+        </div>
+        <div class="room__actions">
+          <button class="btn btn--air" type="button" data-book="에어비앤비 · Dream Stay 2호">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg>
+            에어비앤비 예약
+          </button>
+          <button class="btn btn--naver" type="button" data-book="네이버 · Dream Stay 2호">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4h4l8 11V4h4v16h-4L8 9v11z"/></svg>
+            네이버 예약
+          </button>
+        </div>
+      </article>
+
+      <!-- 3호실 -->
+      <article class="room reveal">
+        <div class="room__main">
+          <div class="room__thumb">
+            <svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="r3" x1="0" y1="0" x2=".4" y2="1">
+                  <stop offset="0" stop-color="#eef1e6"/><stop offset="1" stop-color="#d3ded0"/>
+                </linearGradient>
+              </defs>
+              <rect width="120" height="120" fill="url(#r3)"/>
+              <rect y="88" width="120" height="32" fill="#c3cfb8"/>
+              <rect y="88" width="120" height="2.5" fill="#a8b79c" opacity=".7"/>
+              <rect x="16" y="34" width="88" height="54" rx="5" fill="#dfe6d6"/>
+              <rect x="22" y="40" width="76" height="42" rx="3" fill="#eaf0e2"/>
+              <path d="M22 82h76" stroke="#c3cfb8" stroke-width="1.6"/>
+              <rect x="18" y="52" width="84" height="36" rx="5" fill="#8fa891"/>
+              <rect x="18" y="52" width="84" height="36" rx="5" fill="#4a3b32" opacity=".18"/>
+              <rect x="14" y="70" width="92" height="22" rx="7" fill="#fbf6ec"/>
+              <path d="M14 78h92" stroke="#e8dec9" stroke-width="1.6"/>
+              <rect x="30" y="64" width="24" height="10" rx="5" fill="#fffdf8"/>
+              <rect x="58" y="64" width="24" height="10" rx="5" fill="#fffdf8"/>
+              <rect x="12" y="90" width="96" height="4" rx="2" fill="#5f7358" opacity=".5"/>
+              <path d="M34 0v18" stroke="#8a7a63" stroke-width="1.4"/>
+              <path d="M27 18h14l-3 9h-8z" fill="#f7efdf"/>
+              <path d="M86 0v18" stroke="#8a7a63" stroke-width="1.4"/>
+              <path d="M79 18h14l-3 9h-8z" fill="#f7efdf"/>
+              <ellipse cx="34" cy="30" rx="9" ry="3" fill="#fff8e6" opacity=".55"/>
+              <ellipse cx="86" cy="30" rx="9" ry="3" fill="#fff8e6" opacity=".55"/>
+              <path d="M4 88h12l-1.5 14H5.5z" fill="#b58a63"/>
+              <path d="M10 88c-4-3-5-8-3-12 4 3 5 8 3 12z" fill="#5f8a63"/>
+            </svg>
+          </div>
+          <div class="room__info">
+            <h3 class="room__name">Dream Stay 3호 <span class="flag">PRIVATE</span></h3>
+            <p class="room__meta">3층 프라이빗 <i class="dot"></i> 최대 8인</p>
+            <p class="room__note">층 전체 단독 사용, 팀·가족 모임에</p>
+          </div>
+        </div>
+        <div class="room__actions">
+          <button class="btn btn--air" type="button" data-book="에어비앤비 · Dream Stay 3호">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg>
+            에어비앤비 예약
+          </button>
+          <button class="btn btn--naver" type="button" data-book="네이버 · Dream Stay 3호">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4h4l8 11V4h4v16h-4L8 9v11z"/></svg>
+            네이버 예약
+          </button>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="sec" id="faq">
+    <div class="sec__head">
+      <h2 class="sec__title">자주 묻는 질문</h2>
+      <span class="sec__hint">눌러서 확인</span>
+    </div>
+    <div class="faq reveal">
+
+      <div class="faq__item">
+        <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq1">
+          <span>몇 인 숙소인가요?</span>
+          <svg class="faq__chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="faq__panel" id="faq1" role="region">
+          <div><p>1호실은 최대 4인, 2호실은 최대 6인, 3호실은 층 전체를 쓰는 프라이빗 객실로 최대 8인까지 묵으실 수 있어요. 객실마다 문이 따로 있어 일행끼리 편하게 지내실 수 있고, 8인을 넘는 단체는 예약 전에 문의 주시면 조합해 드려요.</p></div>
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq2">
+          <span>공항버스 정류장·지하철역에서 얼마나 걸리나요?</span>
+          <svg class="faq__chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="faq__panel" id="faq2" role="region">
+          <div><p>가까운 지하철역에서 도보 5분, 공항버스 정류장에서 도보 7분 거리예요. 캐리어를 끌고 오셔도 무리 없는 길이고, 예약 후 상세 약도와 사진 안내를 함께 보내드려요.</p></div>
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq3">
+          <span>체크인, 체크아웃 시간은 어떻게 되나요?</span>
+          <svg class="faq__chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="faq__panel" id="faq3" role="region">
+          <div><p>체크인은 <em>16:00</em>부터, 체크아웃은 <em>11:00</em>까지예요. 셀프 체크인이라 늦은 도착도 괜찮고, 도어락 번호는 체크인 당일 메시지로 보내드려요. 다음 예약이 없는 날에는 짐만 두고 천천히 나가셔도 됩니다.</p></div>
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq4">
+          <span>플랫폼(에어비앤비·네이버)별 가격이 왜 달라요?</span>
+          <svg class="faq__chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="faq__panel" id="faq4" role="region">
+          <div><p>플랫폼마다 수수료와 프로모션, 쿠폰 적용 방식이 달라서 화면에 보이는 금액이 조금씩 다를 수 있어요. 같은 날짜·같은 객실이라면 실제 숙박 조건은 같으니, 결제 화면의 <em>최종 금액</em>을 비교해 유리한 쪽으로 예약하시면 됩니다. 청소비·세금까지 포함된 금액으로 확인해 주세요.</p></div>
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq5">
+          <span>짐 보관이나 얼리 체크인이 가능한가요?</span>
+          <svg class="faq__chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="faq__panel" id="faq5" role="region">
+          <div><p>네, 가능해요. 체크인 전·체크아웃 후 짐 보관은 무료이고, 얼리 체크인은 전날 객실 상황에 따라 1시간 단위로 안내드려요. 예약 후 메시지로 미리 말씀 주시면 시간에 맞춰 준비해 둘게요.</p></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="contact">
+    <h2 class="contact__title">문의 · 소식</h2>
+    <p class="contact__sub">예약 전에 궁금한 점, 편하게 물어보세요.</p>
+    <div class="contact__btns">
+      <button class="pill-btn pill-btn--kakao" type="button" data-book="카카오톡 채널">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4c-4.4 0-8 2.7-8 6 0 2.1 1.4 3.9 3.5 5l-.8 2.8 3-1.7c.7.1 1.5.2 2.3.2 4.4 0 8-2.7 8-6s-3.6-6.3-8-6.3z"/></svg>
+        카카오톡 채널
+      </button>
+      <button class="pill-btn" type="button" data-book="인스타그램">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r=".9" fill="currentColor" stroke="none"/></svg>
+        인스타그램
+      </button>
+      <button class="pill-btn" type="button" data-book="스레드">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20c-4.4 0-7-2.8-7-8s2.6-8 7-8c3.3 0 5.3 1.5 6.2 3.6"/><path d="M9.2 20c-1.6-.9-2.2-2.5-1.7-4 .6-1.9 2.4-3 4.5-3 2.6 0 4.3 1.4 4.3 3.4 0 1.7-1.3 3-3 3-1.3 0-2.2-.7-2.2-1.7 0-.9.8-1.5 1.8-1.5 1.4 0 2.6.9 3 2.3"/></svg>
+        스레드
+      </button>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="foot__preview"><i></i>Preview · 샘플 페이지</div>
+    <p>이 페이지는 호스텔 오픈 전 디자인을 미리 보여드리는 샘플입니다.<br>실제 주소·연락처·요금·예약 링크는 오픈 시 확정된 정보로 교체됩니다.</p>
+    <p class="copy">© 2026 Dream Stay</p>
+  </footer>
+
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  /* ── toast ─────────────────────────── */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(html) {
+    toastEl.innerHTML = html;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
+  }
+
+  /* ── booking buttons (sample) ──────── */
+  document.querySelectorAll('[data-book]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var target = btn.getAttribute('data-book');
+      toast('<b>' + target + '</b><br>샘플 페이지예요. 실제 예약 링크는 오픈 시 연결됩니다.');
+    });
+  });
+
+  /* ── FAQ accordion ─────────────────── */
+  document.querySelectorAll('.faq__q').forEach(function (q) {
+    q.addEventListener('click', function () {
+      var item = q.closest('.faq__item');
+      var isOpen = q.getAttribute('aria-expanded') === 'true';
+      q.setAttribute('aria-expanded', String(!isOpen));
+      item.classList.toggle('open', !isOpen);
+    });
+  });
+
+  /* ── share ─────────────────────────── */
+  var shareBtn = document.getElementById('shareBtn');
+  shareBtn.addEventListener('click', function () {
+    var url = location.href;
+    if (navigator.share) {
+      navigator.share({ title: 'Dream Stay · 서울 도심', url: url }).catch(function () { /* user cancelled */ });
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () {
+        toast('링크를 복사했어요');
+      }).catch(function () {
+        toast(url);
+      });
+      return;
+    }
+    toast(url);
+  });
+
+  /* ── bell ──────────────────────────── */
+  document.getElementById('bellBtn').addEventListener('click', function () {
+    toast('오픈 알림은 오픈 일정이 정해지면 안내드릴게요.');
+  });
+
+  /* ── reveal on scroll ──────────────── */
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
